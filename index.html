@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>96 Colecciones en FLAC — Catálogo Clásico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261227h" />
+</head>
+<body>
+  <!-- Ambient dynamic glow & grain -->
+  <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="scroll-notes-layer" id="scrollNotesLayer" aria-hidden="true"></div>
+
+  <!-- Top scroll progress ribbon -->
+  <div class="progress-ribbon">
+    <div class="progress-ribbon__fill" id="scrollProgress"></div>
+  </div>
+
+  <!-- Minimal top header -->
+  <header class="topbar" id="topbar">
+    <a href="#hero" class="brand" aria-label="Inicio">
+      <span class="brand__emblem" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+          <circle cx="18" cy="20" r="15" fill="#14141b" stroke="var(--accent)" stroke-width="1.5" />
+          <circle cx="18" cy="20" r="11" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="6 4" />
+          <circle cx="18" cy="20" r="6" fill="var(--accent)" />
+          <circle cx="18" cy="20" r="2.1" fill="#0b0b0f" />
+          <path d="M27 23V11l9-2v12" stroke="#f5f2eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="24.5" cy="23.5" r="2.8" fill="var(--accent)" />
+          <circle cx="33.5" cy="21.5" r="2.8" fill="var(--accent)" />
+        </svg>
+      </span>
+      <span class="brand__text">Colecciones <em>FLAC</em></span>
+    </a>
+
+    <div class="topbar__controls">
+      <label class="search-box" aria-label="Buscar colección o álbum">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Buscar colección, artista o álbum..." autocomplete="off" />
+        <button id="clearSearch" class="search-box__clear" type="button" title="Limpiar" hidden>&times;</button>
+      </label>
+
+      <button id="soundToggle" class="icon-btn" type="button" title="Activar sonido ambiental al bajar" aria-pressed="false">
+        <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+          <path d="m23 9-6 6M17 9l6 6"></path>
+        </svg>
+        <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span class="sound-label">Sonido</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero__content">
+      <p class="eyebrow">Archivo Hi-Fi · Edición Clásica 80's</p>
+      <h1 class="hero__title">
+        96 colecciones <em>en formato FLAC</em>
+      </h1>
+      <p class="hero__subtitle">
+        85 colecciones de <strong>2 Música en FLAC</strong> sumadas a las 11 de
+        <strong>Colecciones 1</strong>. Explora cada galería con su lista completa de álbumes
+        en una presentación clásica de alta fidelidad.
+      </p>
+
+      <div class="hero__stats" id="heroStats">
+        <div class="stat">
+          <span class="stat__value" id="statCollections">96</span>
+          <span class="stat__label">Colecciones totales</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value" id="statAlbums">2,298</span>
+          <span class="stat__label">Álbumes listados</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value" id="statCategories">5</span>
+          <span class="stat__label">Categorías</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">FLAC</span>
+          <span class="stat__label">Alta fidelidad</span>
+        </div>
+      </div>
+
+      <div class="hero__actions">
+        <a href="#colecciones-flac" class="btn btn--primary">
+          <span>Explorar catálogo</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12l7 7 7-7"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__stage" aria-hidden="true">
+      <div class="hero__ring hero__ring--outer"></div>
+      <div class="hero__ring hero__ring--inner"></div>
+      <div class="hero__note-badge" title="Música en FLAC">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+          <path d="M12 23V8l14-3v15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="9" cy="23.5" r="3.5" fill="currentColor" />
+          <circle cx="23" cy="20.5" r="3.5" fill="currentColor" />
+        </svg>
+      </div>
+      <span class="hero__glyph hero__glyph--1">♪</span>
+      <span class="hero__glyph hero__glyph--2">♫</span>
+      <span class="hero__glyph hero__glyph--3">𝄞</span>
+      <div class="turntable-hero" id="heroTurntable">
+        <div class="turntable-hero__vinyl" id="heroVinyl">
+          <div class="turntable-hero__grooves"></div>
+          <div class="turntable-hero__sheen"></div>
+          <div class="turntable-hero__label turntable-hero__label--classic">
+            <span class="label-top">HI-FI STEREO</span>
+            <span class="label-brand">FLAC</span>
+            <span class="label-bottom">33⅓ RPM</span>
+          </div>
+        </div>
+        <div class="turntable-hero__arm"></div>
+      </div>
+    </div>
+
+    <a href="#colecciones-flac" class="scroll-cue" aria-label="Bajar al catálogo">
+      <span>Desliza para girar</span>
+      <span class="scroll-cue__line"></span>
+    </a>
+  </section>
+
+  <!-- Sticky Category Jump Nav -->
+  <nav class="chapter-nav" id="chapterNav" aria-label="Categorías FLAC">
+    <div class="chapter-nav__inner" id="flacCats"></div>
+  </nav>
+
+  <!-- +85 FLAC Collections Section -->
+  <section class="flac-section" id="colecciones-flac" aria-labelledby="flacHeading">
+    <div class="flac-section__watermark" aria-hidden="true">
+      <svg viewBox="0 0 220 220" width="220" height="220" fill="none">
+        <circle cx="110" cy="110" r="98" stroke="currentColor" stroke-width="1.5" opacity="0.22" />
+        <circle cx="110" cy="110" r="76" stroke="currentColor" stroke-width="1" stroke-dasharray="10 8" opacity="0.18" />
+        <circle cx="110" cy="110" r="54" stroke="currentColor" stroke-width="1" opacity="0.16" />
+        <circle cx="110" cy="110" r="26" stroke="currentColor" stroke-width="2" opacity="0.32" />
+        <path d="M98 128V84l34-8v44" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.36" />
+        <circle cx="91" cy="130" r="8" fill="currentColor" opacity="0.36" />
+        <circle cx="125" cy="122" r="8" fill="currentColor" opacity="0.36" />
+      </svg>
+    </div>
+    <div class="flac-section__header">
+      <div>
+        <p class="eyebrow">2 Música en FLAC + Colecciones 1 · Total 96</p>
+        <h2 class="flac-section__title" id="flacHeading">
+          96 colecciones <em>en formato FLAC</em>
+        </h2>
+        <p class="flac-section__desc" id="flacSectionDesc">
+          Lista completa con las imágenes de cada colección y todos los álbumes que contiene cada una.
+        </p>
+      </div>
+      <div class="flac-section__tools">
+        <div class="flac-view-toggle" role="group" aria-label="Modo de vista">
+          <button type="button" class="view-btn is-active" data-flac-view="list">Lista</button>
+          <button type="button" class="view-btn" data-flac-view="grid">Galería</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flac-list" id="flacList"></div>
+
+    <section class="empty-state" id="emptyState" hidden>
+      <div class="empty-state__disc" aria-hidden="true"></div>
+      <h2>Sin coincidencias</h2>
+      <p>No encontramos colecciones ni álbumes con ese texto. Prueba otra búsqueda.</p>
+      <button id="emptyResetBtn" class="btn btn--primary" type="button">Ver las 85 colecciones</button>
+    </section>
+  </section>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="lightbox" id="flacLightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <div class="lightbox__backdrop" data-close-lb></div>
+    <div class="lightbox__panel">
+      <button class="modal__close" type="button" data-close-lb aria-label="Cerrar">&times;</button>
+      <div class="lightbox__body">
+        <div class="lightbox__media">
+          <img id="lbImg" src="" alt="" />
+        </div>
+        <aside class="lightbox__albums">
+          <h4 class="lightbox__albums-title" id="lbAlbumsTitle">Álbumes en esta colección</h4>
+          <ol class="lightbox__albums-list" id="lbAlbumsList"></ol>
+        </aside>
+      </div>
+      <div class="lightbox__bar">
+        <div class="lightbox__meta">
+          <span class="badge" id="lbCat">FLAC</span>
+          <h3 id="lbTitle">Colección</h3>
+          <span class="lightbox__sub" id="lbSub"></span>
+        </div>
+        <div class="lightbox__nav">
+          <button id="lbPrev" class="btn btn--subtle" type="button">← Anterior</button>
+          <span id="lbCounter" class="modal__counter">1 / 85</span>
+          <button id="lbNext" class="btn btn--subtle" type="button">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>Catálogo clásico Hi-Fi · 96 colecciones en formato FLAC (85 + 11 de Colecciones 1).</p>
+      <a href="#hero" class="footer__top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- Floating Scroll-Reactive Turntable Dock -->
+  <aside class="dock" id="playerDock" aria-label="Colección en pantalla">
+    <div class="dock__vinyl-wrap">
+      <div class="dock__vinyl" id="dockVinyl">
+        <img id="dockCover" src="" alt="Colección activa" />
+      </div>
+    </div>
+    <div class="dock__info">
+      <span class="dock__kicker" id="dockKicker">FLAC · Catálogo</span>
+      <strong class="dock__title" id="dockTitle">+85 Colecciones FLAC</strong>
+      <span class="dock__meta" id="dockMeta">Desliza para explorar</span>
+    </div>
+    <div class="dock__eq" id="dockEq" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="dock__actions">
+      <button class="dock__btn" id="dockOpenBtn" type="button" title="Ver álbumes de esta colección">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="2.5"></circle>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <script src="flac-collections-data.js?v=20261227g"></script>
+  <script src="app.js?v=20261227g"></script>
+</body>
+</html>
